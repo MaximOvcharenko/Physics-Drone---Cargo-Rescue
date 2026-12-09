@@ -48,4 +48,14 @@ public class WaterWaves : MonoBehaviour
             Debug.Log("Time: " + time.ToString("F2") + " s | Vertex Y: " + displacedVertices[index].y.ToString("F3") + " m");
         }
     }
+
+    // Returns the water surface Y height in world space at a given world X position
+    public float GetWaveHeight(float worldX)
+    {
+        if (wavelength <= 0.001f) return transform.position.y;
+
+        float localX = worldX - transform.position.x;
+        float phase = 2f * Mathf.PI * (localX / wavelength - frequency * Time.time);
+        return transform.position.y + amplitude * Mathf.Sin(phase);
+    }
 }

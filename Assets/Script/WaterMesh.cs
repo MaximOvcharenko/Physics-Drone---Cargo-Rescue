@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[ExecuteAlways]
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
 public class WaterMesh : MonoBehaviour
 {
@@ -8,7 +9,12 @@ public class WaterMesh : MonoBehaviour
     public float width = 50f;
     public float length = 50f;
 
-    void Awake()
+    void OnEnable()
+    {
+        GenerateMesh();
+    }
+
+    void OnValidate()
     {
         GenerateMesh();
     }
@@ -78,6 +84,14 @@ public class WaterMesh : MonoBehaviour
         mesh.triangles = triangles;
         mesh.RecalculateNormals();
 
-        GetComponent<MeshFilter>().mesh = mesh;
+        MeshFilter mf = GetComponent<MeshFilter>();
+        if (Application.isPlaying)
+        {
+            mf.mesh = mesh;
+        }
+        else
+        {
+            mf.sharedMesh = mesh;
+        }
     }
 }
